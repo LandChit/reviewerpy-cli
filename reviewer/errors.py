@@ -22,4 +22,7 @@ class ColumnNotFound(Error):
     def __init__(self, pos, content, details) -> None:
         super().__init__(pos, __class__.__name__, details, content)
 
+class InvalidMode(Error):
+    def __init__(self, pos, content, details) -> None:
+        super().__init__(pos, __class__.__name__, details, content)
         

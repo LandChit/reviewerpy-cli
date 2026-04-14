@@ -33,7 +33,7 @@ class Translate:
         errors = []
         
         while self.current_line is not None:
-            print(self.current_line) if self.current_line.startswith('@') else ...
+            # print(self.current_line) if self.current_line.startswith('@') else ... SHHH
             if self.current_line == '' or self.current_line.startswith('#'):
                 self.advance()
                 
@@ -49,9 +49,10 @@ class Translate:
                 self.mode = ORDERED_ENUMERATION
                 self.mode_name = self.current_line[3:].strip()
                 self.advance()
-            elif self.current_line.startswith("@ "):
+            elif self.current_line.startswith("@"):
                 # TODO: ADD A SYSTEM WHERE IT SKIPS THE FIRST UNDEFINED GROUP INITIATOR "@ "
-                print(f"\"@ \" detected in line: {self.pos}")
+                # warnings += [f"\"@ \" detected in line: {self.pos}"]
+                errors += [ers.InvalidMode(self.pos, self.current_line, 'Invalid mode detected, skipping')]
                 self.advance()
             else:
                 if not self.mode: self.mode = 0
@@ -60,8 +61,6 @@ class Translate:
                 final[self.mode_name] = _items
                 warnings += _warnings
                 errors += _errors
-
-                
                 
         return final, warnings, errors
 
