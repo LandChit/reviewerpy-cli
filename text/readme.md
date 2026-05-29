@@ -10,21 +10,21 @@ This program converts a text file wich is human readable to a json file.
 ``` 
 #example-text.txt
 
-@g group 1
-1: ==q1==
-2: **q2**
-3: --q3--
-4: __q4__
+@g GroupTitle 1
+answer1: ==question1==
+a2: **q2**
+a3: --q3--
+a4: __q4__
 
-@e enum1
-1
-2
-3
+@e Enumeration1 (Gets Randomized)
+1val
+2val
+3val
 
-@oe oenum1
-1
-2
-3
+@oe Ordered Enumeration (Stays in order)
+1val
+2val
+3val
 ```
 
 ### Output
