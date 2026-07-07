@@ -1,5 +1,8 @@
 import os
 
+from .reviewer import Reviewer
+from .translator import Translate
+
 def clear_screen():
     if os.name == "nt":
         os.system("cls")

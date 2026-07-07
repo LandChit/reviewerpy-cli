@@ -1,4 +1,4 @@
-from reviewer import errors as ers
+from . import errors as ers
 
 ZWIDTH_SPACE = "​"
 
@@ -69,9 +69,9 @@ class Translate:
         errors = []
         
         temp = {
-                'mode':self.mode,
-                'items': {} if self.mode == GROUP else []
-                }
+            'mode':self.mode,
+            'items': {} if self.mode == GROUP else []
+        }
         
         while self.current_line is not None and not self.current_line.startswith('@'):
             

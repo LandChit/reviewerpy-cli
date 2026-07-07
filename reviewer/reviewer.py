@@ -1,5 +1,4 @@
-
-from reviewer.decorator import Decorator
+from .decorator import Decorator
 
 from random import shuffle
 import json
@@ -30,8 +29,6 @@ class Reviewer():
         self.pos += 1
         self.current_group_key = self.group_keys[self.pos] if self.pos < len(self.group_keys) else False
         self.current_group = self.save[self.current_group_key] if self.current_group_key != False else None
-            
-        
         
     def start(self):
         while self.current_group is not None:

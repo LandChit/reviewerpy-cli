@@ -1,0 +1,1 @@
+@pylint gui.py main.py reviewer\*.py

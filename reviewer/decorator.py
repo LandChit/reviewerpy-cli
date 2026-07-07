@@ -6,11 +6,12 @@ BOLD = 1
 HIGHLIGHT = 2
 UNDERLINE = 3
 
-chars:str = string.printable
+chars: str = string.printable
+
 for symbol in ['-', '*', '=', '_']:
     chars = chars.replace(str(symbol), '')
-CHARACTERS = chars
 
+CHARACTERS = chars
 
 
 class DecoratorLexer:

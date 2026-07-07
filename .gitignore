@@ -1,4 +1,3 @@
-
 # IGNORE FOLDER
 .vscode
 
@@ -9,6 +8,5 @@
 ruff.toml
 test.py
 run.bat
-
-
+*.sublime-project
 

@@ -1,7 +1,6 @@
 # pylint:disable=W0106
 import reviewer as rp
-from reviewer.reviewer import Reviewer
-from reviewer import translator
+from reviewer import Translate, Reviewer
 
 import json
 import pickle
@@ -146,7 +145,7 @@ def translate():
 
         title()
         f = open(config["text_dir"] + "/" + tsaves[text_id], errors="ignore").read()
-        translated, warn, error = translator.Translate(f).transformed()
+        translated, warn, error = Translate(f).transformed()
 
         print(translate_errors_format(warn, error))
 
@@ -177,7 +176,7 @@ def translate_all():
     for tsave in tsaves:
         # title()
         f = open(config["text_dir"] + "/" + tsave, errors="ignore").read()
-        translated, warn, error = translator.Translate(f).transformed()
+        translated, warn, error = Translate(f).transformed()
 
         all_errors.append(translate_errors_format(warn, error))
 
@@ -239,6 +238,8 @@ def last_runs():
         save_cache(content)
         print(f"{_GREEN}Deleted.{_END}")
 
+        print("\npress enter to continue\n")
+
     except ValueError:
         title()
         print(f"\n{_RED}FAILED: NOT AN INTEGER{_END}")
@@ -280,7 +281,7 @@ def wrong_answer_format(wrong_e, wrong_oe, wrong_g):
 def main_menu():
     while True:
         title()
-        print("T: Translate a text file | L: Last Session")
+        print("T: Translate a text file | L: Last Session | Q: Quit")
 
         print(f"\n{_UNDERLINE}ID   NAME{'‎ '*10}{_END2}")
         file_type = "rps" if config["pickled_save"] else "json"
@@ -333,6 +334,10 @@ def main_menu():
 
             elif inp.strip().upper() == "L":
                 last_runs()
+            elif inp.strip().upper() == "Q":
+                rp.clear_screen()
+                break
+
         except IndexError:
             ...
 
