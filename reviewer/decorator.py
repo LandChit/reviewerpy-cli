@@ -1,5 +1,7 @@
 import string
 
+from .types import Token
+
 ## CONSTANTS
 STRIKE = 0
 BOLD = 1
@@ -26,8 +28,8 @@ class DecoratorLexer:
         self.current_char = self.text[self.pos] if self.pos < len(self.text) else None
         self.next_char = self.text[self.pos + 1] if self.pos + 1 < len(self.text) else '❌' #any placeholder
         
-    def make_tokens(self) -> list:
-        tokens = []
+    def make_tokens(self) -> list[Token]:
+        tokens: list[Token] = []
         
         while self.current_char is not None:
             if self.current_char in '\t':
@@ -57,7 +59,7 @@ class DecoratorLexer:
         return tokens
     
     def make_text(self) -> str:
-        text:str = ''
+        text: str = ''
         
         while self.current_char is not None and self.current_char in CHARACTERS + ' \'\"':
             text += self.current_char
@@ -68,7 +70,7 @@ class DecoratorLexer:
 
 
 class Decorator:
-    def __init__(self, text:str) -> None:
+    def __init__(self, text: str) -> None:
         self.tokens = DecoratorLexer(text).make_tokens()
         self.pos = -1
         self.token = None
@@ -81,7 +83,7 @@ class Decorator:
         self.next_next_token = self.tokens[self.pos + 2] if self.pos + 2 < len(self.tokens) else None
     
     def decorated(self) -> str:
-        text:str = ''
+        text: str = ''
         
         while self.token is not None:
             if type(self.token) == str:
@@ -99,7 +101,7 @@ class Decorator:
                 self.advance()
         return text
                 
-    def to_decorate(self, _type) -> str:
+    def to_decorate(self, _type: Token) -> str:
         _BOLD = '\033[1m'
         _UNDERLINE = '\033[4m'
         _END = '\033[0m'

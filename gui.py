@@ -3,14 +3,13 @@
 
 import tkinter as tk
 from tkinter import messagebox
-import json, pickle, time, re, os
+import ctypes, json, pickle, time, re, os
 from datetime import datetime
 from random import shuffle
 from yaml import safe_load
 
 import reviewer as rp
-from reviewer.decorator import Decorator
-from reviewer import translator
+from reviewer import Decorator, Translate
 
 # ── Config ──────────────────────────────────────────────────────────────────
 rpy_conf = safe_load(open("rpy.yml"))
@@ -649,7 +648,7 @@ class TranslateFrame(tk.Frame):
     def _do_translate(self, filename: str, save_name: str):
         try:
             raw = open(config["text_dir"] + "/" + filename, errors="ignore").read()
-            data, warnings, errors = translator.Translate(raw).transformed()
+            data, warnings, errors = Translate(raw).transformed()
             for w in warnings:
                 self._log(f"  WARN : {w.as_string()}", YELLOW)
             for e in errors:
@@ -836,4 +835,10 @@ class App(tk.Tk):
 
 if __name__ == "__main__":
     app = App()
+
+    # make tkinter DPI-aware on Windows to avoid blurry text on high-DPI displays
+    # cttro
+    if os.name == 'nt':
+        ctypes.windll.shcore.SetProcessDpiAwareness(1)
+
     app.mainloop()

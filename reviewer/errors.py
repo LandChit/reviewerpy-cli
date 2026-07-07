@@ -1,5 +1,4 @@
 
-
 class Error:
     def __init__(self, pos, error_name, details, content) -> None:
         self.pos = pos

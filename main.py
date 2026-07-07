@@ -1,4 +1,6 @@
 # pylint:disable=W0106
+from typing import Any
+
 import reviewer as rp
 from reviewer import Translate, Reviewer
 
@@ -52,7 +54,7 @@ def save_file(save: dict, name: str):
     json.dump(save, file, indent=4) if mode == "w+" else pickle.dump(save, file)
 
 
-def load_cache() -> dict:
+def load_cache() -> dict[str, Any]:
     if not path.exists(CACHE_FILE):
         content = {"last_runs": {}}
         with open(CACHE_FILE, "w", encoding="utf-8") as cache:

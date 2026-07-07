@@ -1,5 +1,6 @@
 import os
 
+from .decorator import Decorator
 from .reviewer import Reviewer
 from .translator import Translate
 
@@ -9,7 +10,7 @@ def clear_screen():
     else:
         os.system("clear")
 
-def list_saves(path:str, file_type:str) -> list:
+def list_saves(path: str, file_type: str) -> list[str]:
     if not os.path.exists(path):
         os.makedirs(path)
     listdir = os.listdir(path)
@@ -23,7 +24,7 @@ def list_saves(path:str, file_type:str) -> list:
     
     return files
 
-def time_convert(time_s):
+def time_convert(time_s: float):
     mins = int(int(time_s) / 60)
     secs = int(time_s) % 60
     
